@@ -1,0 +1,67 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #495057;
+}
+
+/* Контейнер для центрирования */
+.main-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Сетка для контента */
+.content-grid {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Карточки */
+.card {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* === АДАПТИВНОСТЬ ПО ЗАДАНИЮ === */
+
+/* 1. Десктопный: ширина >= 1114px */
+@media (min-width: 1114px) {
+  .content-grid {
+    grid-template-columns: 1fr 1fr; /* Две колонки */
+  }
+}
+
+/* 2. Планшетный: 787px <= ширина < 1114px */
+@media (min-width: 787px) and (max-width: 1113px) {
+  .content-grid {
+    grid-template-columns: 1fr; /* Одна колонка */
+  }
+  .header-info {
+    font-size: 1.1rem; /* Шрифт чуть крупнее */
+  }
+}
+
+/* 3. Мобильный: ширина < 787px */
+@media (max-width: 786px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .p-button {
+    width: 100%; /* Кнопки на всю ширину */
+  }
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
